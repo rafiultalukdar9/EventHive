@@ -1,13 +1,13 @@
-import express from 'express';
-import config from './config/env';
+import app from "./app.js";
+import { initDB } from "./config/db";
+import config from "./config/env";
 
-const app = express();
+const startServer = async () => {
+  await initDB();
 
+  app.listen(config.port, () => {
+    console.log(`EventHive server is running on port ${config.port}`);
+  });
+};
 
-app.get("/", (req, res) => {
-  res.send("EventHive API is running!");
-});
-
-app.listen(config.port, () => {
-  console.log(`EventHive server is running on port ${config.port}`);
-});
+startServer();
