@@ -1,9 +1,10 @@
 import { Router } from "express";
-import { registerUserController } from "./auth.controller";
+import { authController } from "./auth.controller";
 
 const router = Router();
 
 // Register User
-router.post("/signup", registerUserController);
+router.post("/signup", authController.registerUser);
+
 
 export const authRoute = router;
