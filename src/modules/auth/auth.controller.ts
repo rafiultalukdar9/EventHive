@@ -2,6 +2,7 @@
 import type { Request, Response, NextFunction } from "express";
 import AppError from "../../utils/appError";
 import { authService } from "./auth.service";
+import sendResponse from "../../utils/sendResponse";
 
 const registerUser = async ( req: Request, res: Response, next: NextFunction ) => {
     try {
@@ -20,11 +21,13 @@ const registerUser = async ( req: Request, res: Response, next: NextFunction ) =
 
         const result = await authService.registerUserIntoDB(req.body);
 
-        res.status(201).json({
+        sendResponse(res, {
+            statusCode: 201,
             success: true,
             message: "User registered successfully",
             data: result,
         });
+        
     } catch (error) {
         next(error);
     }
@@ -42,11 +45,13 @@ const loginUser = async ( req: Request, res: Response, next: NextFunction ) => {
 
         const result = await authService.loginUserIntoDB(req.body);
 
-        res.status(200).json({
+        sendResponse(res, {
+            statusCode: 200,
             success: true,
             message: "Login successful",
             data: result,
         });
+
     } catch (error) {
         next(error);
     }
