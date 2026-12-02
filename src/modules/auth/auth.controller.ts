@@ -1,4 +1,3 @@
-
 import type { Request, Response, NextFunction } from "express";
 import AppError from "../../utils/appError";
 import { authService } from "./auth.service";
@@ -13,8 +12,7 @@ const registerUser = async ( req: Request, res: Response, next: NextFunction ) =
         }
 
         if (
-            role !== undefined &&
-            !["attendee", "organizer"].includes(role)
+            role !== undefined && !["attendee", "organizer"].includes(role)
         ) {
             throw new AppError(400, "Invalid user role");
         }
