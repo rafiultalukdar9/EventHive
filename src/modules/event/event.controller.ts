@@ -72,6 +72,64 @@ const createEvent = async ( req: Request, res: Response, next: NextFunction ) =>
     }
 };
 
+
+// Get All Events
+const getAllEvents = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { search } = req.query;
+
+        if (search !== undefined && typeof search !== "string") {
+            throw new AppError(400, "Invalid search parameter");
+        }
+
+        const result = await eventService.getAllEventsFromDB(
+            search?.trim()
+        );
+
+        sendResponse(res, {
+            statusCode: 200,
+            success: true,
+            message: "Events retrieved successfully",
+            data: result,
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+// Get Single Event
+const getSingleEvent = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            throw new AppError(400, "Invalid event ID");
+        }
+
+        const result = await eventService.getSingleEventFromDB(id);
+
+        if (!result) {
+            throw new AppError(404, "Event not found");
+        }
+
+        sendResponse(res, {
+            statusCode: 200,
+            success: true,
+            message: "Event retrieved successfully",
+            data: result,
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+
 export const eventController = {
     createEvent,
+    getAllEvents,
+    getSingleEvent,
 };

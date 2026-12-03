@@ -5,6 +5,8 @@ interface ICreateEventData extends ICreateEvent {
     organizer_id: number;
 }
 
+
+// Create Event
 const createEventIntoDB = async (payLoad: ICreateEventData) => {
     const {
         title,
@@ -46,6 +48,46 @@ const createEventIntoDB = async (payLoad: ICreateEventData) => {
     return result.rows[0];
 };
 
+
+// Get All Events
+const getAllEventsFromDB = async (search?: string) => {
+    const searchPattern = search ? `%${search}%` : null;
+
+    const result = await pool.query(
+        `SELECT * FROM events
+        WHERE ($1::text IS NULL
+        OR title ILIKE $1
+        OR description ILIKE $1)
+        ORDER BY created_at DESC`,
+        [searchPattern]
+    );
+
+    return result.rows;
+};
+
+
+// Get Single Event
+const getSingleEventFromDB = async (id: number) => {
+    const result = await pool.query(
+        `SELECT events.*,
+            json_build_object(
+                'id', users.id,
+                'name', users.name,
+                'email', users.email
+            ) AS organizer
+        FROM events
+        JOIN users ON events.organizer_id = users.id
+        WHERE events.id = $1`,
+        [id]
+    );
+
+    return result.rows[0];
+};
+
+
+
 export const eventService = {
     createEventIntoDB,
+    getAllEventsFromDB,
+    getSingleEventFromDB,
 };

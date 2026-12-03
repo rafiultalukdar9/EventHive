@@ -6,5 +6,10 @@ const router = Router();
 
 // Create Event
 router.post("/", authMiddleware, authorizeRole("organizer"), eventController.createEvent);
+// Get All Events
+router.get("/", eventController.getAllEvents);
+// Get Single Event
+router.get("/:id", eventController.getSingleEvent);
+
 
 export const eventRoute = router;
