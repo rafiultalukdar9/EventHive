@@ -10,6 +10,10 @@ router.post("/", authMiddleware, authorizeRole("organizer"), eventController.cre
 router.get("/", eventController.getAllEvents);
 // Get Single Event
 router.get("/:id", eventController.getSingleEvent);
+// Update Event
+router.patch("/:id", authMiddleware, authorizeRole("organizer"), eventController.updateEvent);
+// Delete Event
+router.delete("/:id", authMiddleware, authorizeRole("organizer"), eventController.deleteEvent);
 
 
 export const eventRoute = router;

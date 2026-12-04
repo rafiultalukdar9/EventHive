@@ -127,9 +127,139 @@ const getSingleEvent = async (req: Request, res: Response, next: NextFunction) =
 };
 
 
+// Update Event
+const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = Number(req.params.id);
+        const payLoad = req.body;
+
+        if (!Number.isInteger(id) || id <= 0) {
+            throw new AppError(400, "Invalid event ID");
+        }
+
+        if (
+            !payLoad ||
+            typeof payLoad !== "object" ||
+            Array.isArray(payLoad) ||
+            Object.keys(payLoad).length === 0
+        ) {
+            throw new AppError(400, "At least one field is required");
+        }
+
+        const allowedFields = [
+            "title",
+            "description",
+            "category",
+            "date",
+            "location",
+            "total_seats",
+            "price",
+        ];
+
+        const fields = Object.keys(payLoad);
+
+        if (fields.some((field) => !allowedFields.includes(field))) {
+            throw new AppError(400, "Invalid update field");
+        }
+
+        const stringFields = [
+            "title",
+            "description",
+            "category",
+            "location",
+        ];
+
+        for (const field of stringFields) {
+            if (
+                payLoad[field] !== undefined &&
+                (typeof payLoad[field] !== "string" ||
+                    !payLoad[field].trim())
+            ) {
+                throw new AppError(400, `${field} must be a valid string`);
+            }
+        }
+
+        if (payLoad.date !== undefined) {
+            if (
+                typeof payLoad.date !== "string" ||
+                isNaN(Date.parse(payLoad.date))
+            ) {
+                throw new AppError(400, "Invalid event date");
+            }
+        }
+
+        if (payLoad.total_seats !== undefined) {
+            if (
+                typeof payLoad.total_seats !== "number" ||
+                !Number.isInteger(payLoad.total_seats) ||
+                payLoad.total_seats <= 0
+            ) {
+                throw new AppError(400, "Total seats must be a positive integer");
+            }
+        }
+
+        if (payLoad.price !== undefined) {
+            if (
+                typeof payLoad.price !== "number" ||
+                !Number.isFinite(payLoad.price) ||
+                payLoad.price < 0
+            ) {
+                throw new AppError(400, "Price must be a valid non-negative number");
+            }
+        }
+
+        const result = await eventService.updateEventIntoDB(
+            id,
+            req.user!.id,
+            payLoad
+        );
+
+        sendResponse(res, {
+            statusCode: 200,
+            success: true,
+            message: "Event updated successfully",
+            data: result,
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+// Delete Event
+const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
+
+    try {
+        const id = Number(req.params.id);
+
+        if (!Number.isInteger(id) || id <= 0) {
+            throw new AppError(400, "Invalid event ID");
+        }
+
+        await eventService.deleteEventFromDB(
+            id,
+            req.user!.id
+        );
+
+        sendResponse(res, {
+            statusCode: 200,
+            success: true,
+            message: "Event deleted successfully",
+            data: null,
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
 
 export const eventController = {
     createEvent,
     getAllEvents,
     getSingleEvent,
+    updateEvent,
+    deleteEvent,
 };
