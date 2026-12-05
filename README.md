@@ -327,30 +327,25 @@ Only provided fields are updated.
 - Environment variables protect sensitive configuration.
 - Centralized error handling prevents exposure of internal errors.
 
-## Technical Interview Videos
+## Technical Interview Video
 
-Two selected topics from the assignment interview list:
+As part of the assignment requirements, this video covers two selected topics from the technical interview question list:
 
 **01. JWT Authentication Flow**
 
-How JWT supports stateless authentication and how Express middleware verifies tokens.
-
-[Watch Interview Video](https://drive.google.com/your-jwt-video-link)
+An overview of how JSON Web Tokens enable stateless authentication, how tokens are generated and verified, and how Express middleware securely handles authentication for protected routes.
 
 **02. Role-Based Authorization (RBAC)**
 
-How role-based middleware controls access to organizer-only operations.
-
-[Watch Interview Video](https://drive.google.com/your-rbac-video-link)
+An explanation of how role-based access control is implemented in Express middleware to manage user permissions, enforce organizer-only operations, and ensure event ownership.
 
 ## Deployment & Submission
 
 | Resource | URL |
 |---|---|
-| Live Backend API | https://eventhive-api.onrender.com |
-| GitHub Repository | https://github.com/yourusername/eventhive-api |
-| JWT Interview | https://drive.google.com/your-jwt-video-link |
-| RBAC Interview | https://drive.google.com/your-rbac-video-link |
+| Live Backend API | https://event-hive-three-kappa.vercel.app |
+| GitHub Repository | https://github.com/rafiultalukdar9/EventHive.git |
+| Technical Interview Video | [Watch Video](https://drive.google.com/drive/folders/1Sd_lNyQin0Zj9JFNr104S0bM9p5fKgmJ?usp=drive_link) |
 
 ## Author
 
