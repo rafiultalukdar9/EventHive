@@ -327,25 +327,12 @@ Only provided fields are updated.
 - Environment variables protect sensitive configuration.
 - Centralized error handling prevents exposure of internal errors.
 
-<!-- ## Technical Interview Video
-
-As part of the assignment requirements, this video covers two selected topics from the technical interview question list:
-
-**01. JWT Authentication Flow**
-
-An overview of how JSON Web Tokens enable stateless authentication, how tokens are generated and verified, and how Express middleware securely handles authentication for protected routes.
-
-**02. Role-Based Authorization (RBAC)**
-
-An explanation of how role-based access control is implemented in Express middleware to manage user permissions, enforce organizer-only operations, and ensure event ownership. -->
-
 ## Deployment & Submission
 
 | Resource | URL |
 |---|---|
 | Live Backend API | https://event-hive-three-kappa.vercel.app |
 | GitHub Repository | https://github.com/rafiultalukdar9/EventHive.git |
-<!-- | Technical Interview Video | [Watch Video](https://drive.google.com/drive/folders/1Sd_lNyQin0Zj9JFNr104S0bM9p5fKgmJ?usp=drive_link) | -->
 
 ## Author
 
